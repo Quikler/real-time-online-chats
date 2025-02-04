@@ -255,7 +255,16 @@ namespace real_time_online_chats.Server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AboutMe")
+                        .HasColumnType("text");
+
                     b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ActivityStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CasualStatus")
                         .HasColumnType("integer");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -273,6 +282,9 @@ namespace real_time_online_chats.Server.Migrations
                     b.Property<string>("FirstName")
                         .HasColumnType("text");
 
+                    b.Property<int>("GamingStatus")
+                        .HasColumnType("integer");
+
                     b.Property<string>("LastName")
                         .HasColumnType("text");
 
@@ -281,6 +293,9 @@ namespace real_time_online_chats.Server.Migrations
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("MoodStatus")
+                        .HasColumnType("integer");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
@@ -311,6 +326,9 @@ namespace real_time_online_chats.Server.Migrations
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
+
+                    b.Property<int>("WorkStatus")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
