@@ -1,6 +1,8 @@
 import { Facebook } from "@src/assets/images/svgr/auth-with";
 import { GitHub } from "@src/assets/images/svgr/references";
+import { useAuth } from "@src/contexts/AuthContext";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 
 type UserCardProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -31,6 +33,10 @@ const UserCard = ({
   avatarUrl,
   socialLinks, className, ...rest
 }: UserCardProps) => {
+  const { user } = useAuth();
+  
+  const navigate = useNavigate();
+  
   return (
     <div {...rest} className={twMerge("bg-slate-700 rounded-2xl shadow-2xl overflow-hidden", className)}>
       <div className="relative h-48 bg-slate-600">
@@ -85,7 +91,7 @@ const UserCard = ({
         </div>
 
         <div className="mt-6">
-          <button className="bg-slate-600 text-white px-6 py-2 rounded-lg hover:bg-slate-500 transition-colors duration-300">
+          <button type="button" onClick={() => navigate(`/profile/${user?.id}/edit`)} className="bg-slate-600 text-white px-6 py-2 rounded-lg hover:bg-slate-500 transition-colors duration-300">
             Edit Profile
           </button>
         </div>
