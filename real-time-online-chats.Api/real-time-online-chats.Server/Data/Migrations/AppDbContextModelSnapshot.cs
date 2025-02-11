@@ -260,6 +260,10 @@ namespace real_time_online_chats.Server.Migrations
                     b.Property<int>("ActivityStatus")
                         .HasColumnType("integer");
 
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("CasualStatus")
                         .HasColumnType("integer");
 
