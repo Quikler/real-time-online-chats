@@ -1,9 +1,4 @@
-using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query;
-using MockQueryable;
 using MockQueryable.Moq;
-using Moq;
 using real_time_online_chats.Server.Domain;
 using Shouldly;
 
@@ -111,6 +106,6 @@ public class IdentityServiceRefreshTokenTests : BaseIdentityServiceTests
 
         matchResult.User.Id.ShouldBe(user.Id);
         matchResult.Token.ShouldNotBeNullOrWhiteSpace();
-        matchResult.RefreshToken.ShouldNotBeNullOrWhiteSpace();
+        matchResult.RefreshToken.ShouldNotBe(refreshToken);
     }
 }
